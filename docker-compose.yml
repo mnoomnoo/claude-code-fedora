@@ -1,0 +1,11 @@
+services:
+  claude:
+    build: .
+    image: claude-fedora43:latest
+    volumes:
+      - ${HOME}/.claude:/root/.claude
+      - ${HOME}/.claude.json:/root/.claude.json
+      - .:/workspace
+    stdin_open: true
+    tty: true
+    entrypoint: claude
